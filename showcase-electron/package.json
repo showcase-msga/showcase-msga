@@ -1,0 +1,38 @@
+{
+  "name": "showcase-kiosk",
+  "version": "1.0.0",
+  "description": "Showcase Kiosk - locked display suite browser for AD Group",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "build:dir": "electron-builder --win --x64 --dir"
+  },
+  "build": {
+    "appId": "com.adgroup.showcase-kiosk",
+    "productName": "ShowcaseKiosk",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": false,
+      "runAfterFinish": false
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "build/**"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}
